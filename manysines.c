@@ -10,11 +10,11 @@
 
 int main(int argc, char *argv[])
 {
-	int DURATION = 120;
+	int duration = 120;
 	
 	//RANDOM SEED
     unsigned int seed = 112427;
-	srand(seed);
+	
     
     //DEFAULT PARTIALS
     int partials = 40;
@@ -29,15 +29,18 @@ int main(int argc, char *argv[])
 
 	if (argc > 1) seed = atoi(argv[1]);
 	if (argc > 2) partials = atoi(argv[2]);
-	if (argc > 3) DURATION = atoi(argv[3]);
+	if (argc > 3) duration = atoi(argv[3]);
 	if (argc > 4) change = atof(argv[4]) * SAMPLE_RATE;
 	
 	if (partials < 1 || partials > 10000 ||
-		DURATION < 1 || change < 0)
+		duration < 1 || change < 1)
 	{
 		fprintf(stderr, "Invalid arguments.\n");
 		return 1;
 	}
+	
+	//USE RANDOM SEED
+	srand(seed);
 	
 	//GENERATE ARRAYS AFTER ARGS
 	int freqs[2][partials];
@@ -47,7 +50,7 @@ int main(int argc, char *argv[])
 	//DECLARE FILE
 	FILE *f = fopen("manysines.wav", "wb");
     if (!f) return 1;
-    int samples = SAMPLE_RATE * DURATION;
+    int samples = SAMPLE_RATE * duration;
 	int data_size = samples * 2 * sizeof(int16_t);
 	
 
@@ -94,9 +97,6 @@ int main(int argc, char *argv[])
 			{
 				freqs[0][k] = (rand() % 22030 + 20);
 				freqs[1][k] = (rand() % 22030 + 20);
-				
-				amps[0][k] = (rand() % 65535)/65535.0;
-				amps[1][k] = (rand() % 65535)/65535.0;
 				
 				LFOs[0][k] = (rand() % 32767)/65535.0;
 				LFOs[1][k] = (rand() % 32767)/65535.0;
