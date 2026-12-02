@@ -79,6 +79,10 @@ int main(int argc, char *argv[]) {
   // RAW SAMPLE GENERATION
   float *samplel = calloc(samples, sizeof(float));
   float *sampler = calloc(samples, sizeof(float));
+  
+  if (!samplel || !sampler)
+    return 1;
+    
   float peak = 0.0;
 
   for (int i = 0; i < samples; i++) {
@@ -89,16 +93,21 @@ int main(int argc, char *argv[]) {
       for (int k = 0; k < partials; k++) {
         freqs[0][k] = (rand() % 22030 + 20);
         freqs[1][k] = (rand() % 22030 + 20);
-
+        
         LFOs[0][k] = (rand() % 32767) / 65535.0;
         LFOs[1][k] = (rand() % 32767) / 65535.0;
       }
     }
-
+    // CALCULATE AMPS AT SLOWER RATE
+    if (i % 64 == 0) {
+    for (int j = 0; j < partials; j++) {
+	  amps[0][j] = (((sin(2.0 * PI * LFOs[0][j] * t) + 1) / 2) / partials);
+      amps[1][j] = (((sin(2.0 * PI * LFOs[1][j] * t) + 1) / 2) / partials);
+  }
+}	
     // CALCULATE PER SAMPLE
     for (int j = 0; j < partials; j++) {
-      amps[0][j] = (((sin(2.0 * PI * LFOs[0][j] * t) + 1) / 2) / partials);
-      amps[1][j] = (((sin(2.0 * PI * LFOs[1][j] * t) + 1) / 2) / partials);
+
       samplel[i] += sin(2.0 * PI * freqs[0][j] * t) * amps[0][j];
       sampler[i] += sin(2.0 * PI * freqs[1][j] * t) * amps[1][j];
     }
