@@ -57,3 +57,7 @@ dkms.conf
 # audio files
 *.wav
 !Album/*.wav
+
+# compiled tracks (no extension)
+manysines
+template
