@@ -14,7 +14,7 @@ int main(int argc, char *argv[]) {
   unsigned int seed = 112427;
 
   // DEFAULT PARTIALS
-  int partials = 1;
+  int partials = 40;
   float change = 120 * SAMPLE_RATE;
 
   // PASS IN ARGUMENTS
@@ -109,16 +109,18 @@ int main(int argc, char *argv[]) {
       peak = fabs(sampler[i]);
   }
 
-  // CALCULATE GAIN
+  // CALCULATE GAIN, CONVERT TO 16-BIT, INTERLEAVE L/R
   float gain = 0.99 / peak;
+  int16_t *out = malloc(samples * 2 * sizeof(int16_t));
+  if (!out)
+    return 1;
+
   for (int i = 0; i < samples; i++) {
-	  
-    samplel[i] *= gain * 32767;
-    sampler[i] *= gain * 32767;
-   
+    out[2 * i] = (int16_t)(samplel[i] * gain * 32767);
+    out[2 * i + 1] = (int16_t)(sampler[i] * gain * 32767);
   }
-   fwrite(samplel, sizeof(samplel), samples, f);
-   fwrite(sampler, sizeof(sampler), samples, f);
+  fwrite(out, sizeof(int16_t), samples * 2, f);
+  free(out);
 
   fclose(f);
   free(samplel);
