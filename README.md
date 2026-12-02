@@ -1,2 +1,43 @@
 # C-Audio-Compositions
-Audio compositions created by directly manipulating dsp values in C.
+
+An album of compositions written as C programs. Each program computes every
+sample directly and writes the result to a WAV file. There is no audio library,
+synth, or DAW involved; the only dependencies are the C standard library and
+`libm`.
+
+This is a work in progress. The goal is a full album, and tracks are added here
+as they are finished.
+
+## Tracks
+
+| # | Track | Source | Description |
+|---|-------|--------|-------------|
+| 1 | manysines | [`manysines.c`](manysines.c) | Stacked sine partials at random frequencies, each with its own slow amplitude LFO. The partials are re-drawn at a fixed interval. Stereo, with independent partials per channel. |
+
+Rendered audio is in [`Album/`](Album/).
+
+## Building and running
+
+Each track is a single C file:
+
+```sh
+gcc -O2 -o manysines manysines.c -lm
+./manysines
+```
+
+This writes `manysines.wav` (44.1 kHz, 16-bit, stereo) to the current
+directory.
+
+Tracks take optional arguments that change the result. Run a program with
+`--help` to list them. The values used for the album renders are not published,
+so building from source produces a related piece, not the album recording.
+
+## Starting a new track
+
+[`template.c`](template.c) is the starting point: it writes a WAV header and
+loops over every sample, with a single 440 Hz sine as the example signal.
+Replace the signal code and change the output filename.
+
+## License
+
+CC0 1.0. See [`LICENSE`](LICENSE).
