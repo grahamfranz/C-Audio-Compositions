@@ -29,8 +29,7 @@ This writes `manysines.wav` (44.1 kHz, 16-bit, stereo) to the current
 directory.
 
 Tracks take optional arguments that change the result. Run a program with
-`--help` to list them. The values used for the album renders are not published,
-so building from source produces a related piece, not the album recording.
+`--help` to list them.
 
 ## Starting a new track
 
