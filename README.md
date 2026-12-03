@@ -14,7 +14,7 @@ as they are finished.
 |---|-------|--------|-------------|
 | 1 | manysines | [`manysines.c`](manysines.c) | Stacked sine partials at random frequencies, each with its own slow amplitude LFO. The partials are re-drawn at a fixed interval. Stereo, with independent partials per channel. |
 
-Rendered audio is in [`Album/`](Album/).
+Rendered audio is attached to the [Releases](https://github.com/grahamfranz/C-Audio-Compositions/releases) page. WAV files are not kept in the repository.
 
 ## Building and running
 
