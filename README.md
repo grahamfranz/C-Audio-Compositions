@@ -32,11 +32,8 @@ directory.
 Tracks take optional arguments that change the result. Run a program with
 `--help` to list them.
 
-## Starting a new track
-
 [`template.c`](template.c) is the starting point: it writes a WAV header and
 loops over every sample, with a single 440 Hz sine as the example signal.
-Replace the signal code and change the output filename.
 
 ## License
 
