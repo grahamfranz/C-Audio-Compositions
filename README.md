@@ -13,6 +13,7 @@ as they are finished.
 | # | Track | Source | Description |
 |---|-------|--------|-------------|
 | 1 | manysines | [`manysines.c`](manysines.c) | Stacked sine partials at random frequencies, each with its own slow amplitude LFO. The partials are re-drawn at a fixed interval. Stereo, with independent partials per channel. |
+| 2 | treebeats | [`treebeats.c`](treebeats.c) | Linear drum patterns, one voice per step. Each bar branches from the last by picking a rhythm ranked by similarity. The snare and hat are built from Costas-style number sequences. Stereo. |
 
 Rendered audio is attached to the [Releases](https://github.com/grahamfranz/C-Audio-Compositions/releases) page. WAV files are not kept in the repository.
 
